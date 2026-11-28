@@ -1,3 +1,49 @@
 {
-  "steps": []
+  "steps": [
+    {
+      "id": "1795785288428",
+      "type": "message",
+      "text": "",
+      "media": "uploads/1795785309233.ogg"
+    },
+    {
+      "id": "1795785315444",
+      "type": "wait",
+      "text": "",
+      "media": null,
+      "duration": "30"
+    },
+    {
+      "id": "1795785325644",
+      "type": "message",
+      "text": "",
+      "media": "uploads/1795785333676.jpg"
+    },
+    {
+      "id": "1795785347595",
+      "type": "wait",
+      "text": "",
+      "media": null,
+      "duration": "20"
+    },
+    {
+      "id": "1795785365771",
+      "type": "message",
+      "text": "Hello, I am Mozambican Pastor José Nhantumbo, and today I want to share with you the situation of little Alberto, a child who is facing a very difficult time and needs our help.\n\nOur Christian organization is mobilizing a solidarity campaign to support Alberto. ❤️\n\n🙏 Our goal is to raise $2,000 to help provide the care and support he needs.\nPraise God, we have already raised $1,130, with only $870 remaining.\n\nAs Jesus Christ teaches us, we are called to love our neighbor and help those in greatest need.\n\nEvery single contribution, no matter the amount, will make a tremendous difference in this mission. Together, we can make a difference in little Alberto's life!",
+      "media": null
+    },
+    {
+      "id": "1795785459634",
+      "type": "wait",
+      "text": "",
+      "media": null,
+      "duration": "20"
+    },
+    {
+      "id": "1795785467411",
+      "type": "message",
+      "text": "🙏❤️ Thank you so much for deciding to help little Alberto!\n\nYou can make your donation with  PayPal: mequemagalhaes10@gmail.com\n\nOnce your donation is complete, please send us the confirmation receipt so we can verify your contribution.\n\nMay God bless your generosity! ",
+      "media": null
+    }
+  ]
 }
