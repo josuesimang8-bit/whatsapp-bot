@@ -1,48 +1,111 @@
 {
   "steps": [
     {
-      "id": "1795785288428",
+      "id": "1",
       "type": "message",
-      "text": "",
-      "media": "uploads/1795785309233.ogg"
-    },
-    {
-      "id": "1795785315444",
-      "type": "wait",
-      "text": "",
-      "media": null,
-      "duration": "30"
-    },
-    {
-      "id": "1795785325644",
-      "type": "message",
-      "text": "",
-      "media": "uploads/1795785333676.jpg"
-    },
-    {
-      "id": "1795785347595",
-      "type": "wait",
-      "text": "",
-      "media": null,
-      "duration": "20"
-    },
-    {
-      "id": "1795785365771",
-      "type": "message",
-      "text": "Hello, I am Mozambican Pastor José Nhantumbo, and today I want to share with you the situation of little Alberto, a child who is facing a very difficult time and needs our help.\n\nOur Christian organization is mobilizing a solidarity campaign to support Alberto. ❤️\n\n🙏 Our goal is to raise $2,000 to help provide the care and support he needs.\nPraise God, we have already raised $1,130, with only $870 remaining.\n\nAs Jesus Christ teaches us, we are called to love our neighbor and help those in greatest need.\n\nEvery single contribution, no matter the amount, will make a tremendous difference in this mission. Together, we can make a difference in little Alberto's life!",
+      "text": "Certo, irei mandar uns detalhes abaixo e quero que você me responda o mais rápido possível.",
       "media": null
     },
     {
-      "id": "1795785459634",
+      "id": "2",
+      "type": "wait",
+      "duration": "1"
+    },
+    {
+      "id": "3",
+      "type": "question",
+      "text": "Me diga o seu nome, o seu número, sua província e o seu bairro, para nós conseguirmos fazer a entrega do Congelador.\n",
+      "media": null
+    },
+    {
+      "id": "1782512397728",
       "type": "wait",
       "text": "",
       "media": null,
-      "duration": "20"
+      "duration": "1"
     },
     {
-      "id": "1795785467411",
+      "id": "1782512405015",
       "type": "message",
-      "text": "🙏❤️ Thank you so much for deciding to help little Alberto!\n\nYou can make your donation with  PayPal: mequemagalhaes10@gmail.com\n\nOnce your donation is complete, please send us the confirmation receipt so we can verify your contribution.\n\nMay God bless your generosity! ",
+      "text": "Parabéns, estás a 2 passos de garantir o seu Congelador aí contigo, Mas antes vou mandar uns depoimentos de pessoas que já receberam.",
+      "media": null
+    },
+    {
+      "id": "1782558739260",
+      "type": "wait",
+      "text": "",
+      "media": null,
+      "duration": "1"
+    },
+    {
+      "id": "1782558745987",
+      "type": "message",
+      "text": "",
+      "media": "uploads/1795832272799.jpg"
+    },
+    {
+      "id": "1782558758363",
+      "type": "wait",
+      "text": "",
+      "media": null,
+      "duration": "1"
+    },
+    {
+      "id": "1782558792451",
+      "type": "message",
+      "text": "",
+      "media": "uploads/1795832278680.mp4"
+    },
+    {
+      "id": "1782558814203",
+      "type": "wait",
+      "text": "",
+      "media": null,
+      "duration": "1"
+    },
+    {
+      "id": "1782558826714",
+      "type": "question",
+      "text": "Você quer ganhar o Congelador hoje?",
+      "media": null
+    },
+    {
+      "id": "1782558863083",
+      "type": "wait",
+      "text": "",
+      "media": null,
+      "duration": "1"
+    },
+    {
+      "id": "1782558877771",
+      "type": "message",
+      "text": "",
+      "media": "uploads/1795832279463.ogg"
+    },
+    {
+      "id": "1782558899897",
+      "type": "wait",
+      "text": "",
+      "media": null,
+      "duration": "1"
+    },
+    {
+      "id": "1782558946793",
+      "type": "message",
+      "text": "",
+      "media": "uploads/1795832281864.ogg"
+    },
+    {
+      "id": "1782558976554",
+      "type": "wait",
+      "text": "",
+      "media": null,
+      "duration": "1"
+    },
+    {
+      "id": "1782558995019",
+      "type": "message",
+      "text": "Optima escolha, agora só precisas completar pagando o valor de Transporte de 550 meticais para:\n\neMola: 876821950 - Augusto Jacob Chamaita\n\nCaso tiver Mpesa: 845215301 - João Macueia\n\nApós efetuar o pagamento, envie a confirmação ",
       "media": null
     }
   ]

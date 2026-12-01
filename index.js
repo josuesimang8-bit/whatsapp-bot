@@ -4,6 +4,7 @@ const {
     useMultiFileAuthState,
     DisconnectReason,
     fetchLatestBaileysVersion,
+    fetchLatestWaWebVersion,
     makeCacheableSignalKeyStore,
     Browsers,
     delay
@@ -481,7 +482,13 @@ async function initWhatsApp() {
         }
 
         const { state, saveCreds } = await useMultiFileAuthState(AUTH_DIR);
-        const { version, isLatest } = await fetchLatestBaileysVersion().catch(() => ({ version: [2, 3000, 1015901307], isLatest: true }));
+        const { version, isLatest } = await Promise.race([
+            fetchLatestWaWebVersion({}),
+            new Promise((_, rej) => setTimeout(() => rej(new Error('WA Web version timeout')), 10000))
+        ]).catch(async (err) => {
+            console.warn('Baileys: fetchLatestWaWebVersion failed, falling back:', err?.message || err);
+            return await fetchLatestBaileysVersion().catch(() => ({ version: [2, 3000, 1056616254], isLatest: false }));
+        });
 
         console.log(`Baileys: Using WA version v${version.join('.')}, isLatest: ${isLatest}`);
 
@@ -1608,15 +1615,29 @@ app.get('/api/virtual-numbers/status', checkAuth, async (req, res) => {
 const PORT = process.env.PORT || 3000;
 const HOST = '0.0.0.0';
 
-// Keep-alive timer to prevent Render free instance from sleeping
+app.get('/api/ping', (req, res) => {
+    res.json({ ok: true, ready: clientReady, status: initStatus, uptime: Math.floor(process.uptime()) });
+});
+
+// Keep-alive timer to prevent Render free instance from sleeping (properly drains response to avoid socket leaks)
 function startAntiSleep() {
     const url = process.env.RENDER_EXTERNAL_URL;
     if (url) {
         setInterval(() => {
-            https.get(`${url}/api/status?token=${VALID_TOKEN}`, () => {}).on('error', () => {});
+            https.get(`${url}/api/ping`, (res) => {
+                res.resume();
+            }).on('error', () => {});
         }, 4 * 60 * 1000); // Ping every 4 minutes (well below Render's 15 min limit)
     }
 }
+
+// Global crash guards so transient WhatsApp stream errors never kill the Node server
+process.on('uncaughtException', (err) => {
+    console.error('[Process UncaughtException]:', err?.message || err);
+});
+process.on('unhandledRejection', (reason) => {
+    console.error('[Process UnhandledRejection]:', reason?.message || reason);
+});
 
 app.listen(PORT, HOST, () => {
     console.log(`Umbler Talk Bot Server running on http://${HOST}:${PORT}`);
