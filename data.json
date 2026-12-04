@@ -3,29 +3,109 @@
     {
       "id": "1",
       "type": "message",
-      "text": "{Olá|Oi|Tudo bem} {nome}! Seja bem-vindo(a) ao nosso atendimento automático. Vou te passar os detalhes abaixo rapidamente.",
+      "text": "Certo, irei mandar uns detalhes abaixo e quero que você me responda o mais rápido possível.",
       "media": null
     },
     {
       "id": "2",
       "type": "wait",
-      "duration": "2"
+      "duration": "1"
     },
     {
       "id": "3",
       "type": "question",
-      "text": "Para começarmos, por favor me diga o seu nome completo e qual produto ou serviço você procura hoje?",
+      "text": "Me diga o seu nome, o seu número, sua província e o seu bairro, para nós conseguirmos fazer a entrega do Congelador.\n",
       "media": null
     },
     {
-      "id": "4",
+      "id": "1782512397728",
       "type": "wait",
-      "duration": "2"
+      "text": "",
+      "media": null,
+      "duration": "1"
     },
     {
-      "id": "5",
+      "id": "1782512405015",
       "type": "message",
-      "text": "Perfeito! Recebi os seus dados. Em instantes vamos continuar o seu atendimento aqui mesmo.",
+      "text": "Parabéns, estás a 2 passos de garantir o seu Congelador aí contigo, Mas antes vou mandar uns depoimentos de pessoas que já receberam.",
+      "media": null
+    },
+    {
+      "id": "1782558739260",
+      "type": "wait",
+      "text": "",
+      "media": null,
+      "duration": "1"
+    },
+    {
+      "id": "1782558745987",
+      "type": "message",
+      "text": "",
+      "media": "uploads/1795832272799.jpg"
+    },
+    {
+      "id": "1782558758363",
+      "type": "wait",
+      "text": "",
+      "media": null,
+      "duration": "1"
+    },
+    {
+      "id": "1782558792451",
+      "type": "message",
+      "text": "",
+      "media": "uploads/1795832278680.mp4"
+    },
+    {
+      "id": "1782558814203",
+      "type": "wait",
+      "text": "",
+      "media": null,
+      "duration": "1"
+    },
+    {
+      "id": "1782558826714",
+      "type": "question",
+      "text": "Você quer ganhar o Congelador hoje?",
+      "media": null
+    },
+    {
+      "id": "1782558863083",
+      "type": "wait",
+      "text": "",
+      "media": null,
+      "duration": "1"
+    },
+    {
+      "id": "1782558877771",
+      "type": "message",
+      "text": "",
+      "media": "uploads/1795832279463.ogg"
+    },
+    {
+      "id": "1782558899897",
+      "type": "wait",
+      "text": "",
+      "media": null,
+      "duration": "1"
+    },
+    {
+      "id": "1782558946793",
+      "type": "message",
+      "text": "",
+      "media": "uploads/1795832281864.ogg"
+    },
+    {
+      "id": "1782558976554",
+      "type": "wait",
+      "text": "",
+      "media": null,
+      "duration": "1"
+    },
+    {
+      "id": "1782558995019",
+      "type": "message",
+      "text": "Optima escolha, agora só precisas completar pagando o valor de Transporte de 550 meticais para:\n\neMola: 876821950 - Augusto Jacob Chamaita\n\nCaso tiver Mpesa: 845215301 - João Macueia\n\nApós efetuar o pagamento, envie a confirmação ",
       "media": null
     }
   ]
