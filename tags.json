@@ -1,0 +1,8 @@
+[
+  { "id": "t1", "name": "Novo Lead", "color": "#6C5CE7" },
+  { "id": "t2", "name": "Em Atendimento", "color": "#0EA5E9" },
+  { "id": "t3", "name": "Aguardando Pagamento", "color": "#F59E0B" },
+  { "id": "t4", "name": "Pago / Convertido", "color": "#10B981" },
+  { "id": "t5", "name": "Suporte Humano", "color": "#EC4899" },
+  { "id": "t6", "name": "Pausado Anti-Denúncia", "color": "#EF4444" }
+]

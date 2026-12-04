@@ -1,0 +1,32 @@
+{
+  "steps": [
+    {
+      "id": "1",
+      "type": "message",
+      "text": "{Olá|Oi|Tudo bem} {nome}! Seja bem-vindo(a) ao nosso atendimento automático. Vou te passar os detalhes abaixo rapidamente.",
+      "media": null
+    },
+    {
+      "id": "2",
+      "type": "wait",
+      "duration": "2"
+    },
+    {
+      "id": "3",
+      "type": "question",
+      "text": "Para começarmos, por favor me diga o seu nome completo e qual produto ou serviço você procura hoje?",
+      "media": null
+    },
+    {
+      "id": "4",
+      "type": "wait",
+      "duration": "2"
+    },
+    {
+      "id": "5",
+      "type": "message",
+      "text": "Perfeito! Recebi os seus dados. Em instantes vamos continuar o seu atendimento aqui mesmo.",
+      "media": null
+    }
+  ]
+}
