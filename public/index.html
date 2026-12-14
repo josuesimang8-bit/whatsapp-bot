@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Umbler Talk • Chatbot & Atendimento WhatsApp</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+    <!-- SIDEBAR (UMBLER TALK STYLE) -->
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-icon">uT</div>
+            <div class="brand-text">
+                Umbler Talk
+                <span>Chatbot Pro • Baileys</span>
+            </div>
+        </div>
+
+        <!-- Channel Status Card -->
+        <div class="channel-card" onclick="switchNav('connect')">
+            <div class="channel-icon">💬</div>
+            <div class="channel-info">
+                <div class="channel-title" id="sidePhone">WhatsApp Web</div>
+                <div class="channel-status">
+                    <span class="status-dot" id="sideDot"></span>
+                    <span id="sideStatusText">Desconectado</span>
+                </div>
+            </div>
+        </div>
+
+        <nav class="sidebar-menu">
+            <div class="nav-category">Atendimento</div>
+            <a class="nav-item" id="nav-chat" onclick="switchNav('chat')">
+                <span class="nav-icon">💬</span>
+                Chat ao Vivo
+                <span class="nav-badge" id="unreadBadge" style="display: none;">0</span>
+            </a>
+            <a class="nav-item active" id="nav-flow" onclick="switchNav('flow')">
+                <span class="nav-icon">⚡</span>
+                Construtor de Fluxos
+            </a>
+
+            <div class="nav-category">Canal & Segurança</div>
+            <a class="nav-item" id="nav-connect" onclick="switchNav('connect')">
+                <span class="nav-icon">📱</span>
+                Conexão WhatsApp
+            </a>
+            <a class="nav-item" onclick="lockPanel()" style="color: #F87171;">
+                <span class="nav-icon">🔒</span>
+                Bloquear Painel
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <span>Baileys Engine</span>
+            <span class="shield-pill-mini" id="sideShieldPill">🛡️ 16 Camadas</span>
+        </div>
+    </aside>
+
+    <!-- MAIN WORKSPACE -->
+    <main class="main-wrapper">
+        <header class="top-header">
+            <div class="header-title-box">
+                <h1 id="pageTitle">Construtor de Fluxos</h1>
+                <p id="pageSubtitle">Monte a sequência automática de mensagens, perguntas e pausas</p>
+            </div>
+            <div class="header-actions">
+                <button class="btn btn-danger btn-sm" id="emergencyBtn" onclick="toggleEmergencyBrake()" title="Pausa todos os envios automáticos imediatamente">
+                    🚨 Freio de Emergência
+                </button>
+                <button class="btn btn-secondary" id="simToggleBtn" onclick="toggleSimulator()">
+                    🧪 Testar Fluxo
+                </button>
+                <button class="btn btn-primary" id="saveFlowBtn" onclick="saveFlow()">
+                    💾 Salvar Fluxo
+                </button>
+                <button class="btn btn-outline" onclick="restartWhatsApp()">
+                    🔄 Reconectar
+                </button>
+            </div>
+        </header>
+
+        <!-- ==================== PANEL 1: FLOW BUILDER + SIMULATOR ==================== -->
+        <section class="content-panel active" id="panel-flow">
+            <div class="flow-layout">
+                <div class="flow-container">
+                    <div class="timeline-wrapper">
+                        <div class="flow-trigger-node">
+                            <div>
+                                <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.7px; color: #A5B4FC; font-weight: 700;">Gatilho de Entrada</div>
+                                <div style="font-size: 15px; font-weight: 800; margin-top: 2px;">📩 Quando um cliente enviar a primeira mensagem no WhatsApp</div>
+                            </div>
+                            <span style="background: rgba(16,185,129,0.2); color: #34D399; padding: 4px 10px; border-radius: 99px; font-size: 11px; font-weight: 700;">Ativo</span>
+                        </div>
+                        <div class="flow-connector"></div>
+                        <div id="stepsTimeline"></div>
+                    </div>
+
+                    <div class="add-step-bar">
+                        <button class="btn btn-outline" onclick="addStep('message')">💬 + Mensagem</button>
+                        <button class="btn btn-outline" onclick="addStep('question')">❓ + Pergunta (Pausa)</button>
+                        <button class="btn btn-outline" onclick="addStep('wait')">⏱️ + Espera (Delay)</button>
+                        <button class="btn btn-outline" onclick="addStep('handoff')">👤 + Transbordo Humano</button>
+                    </div>
+                </div>
+
+                <!-- Live WhatsApp Simulator Drawer -->
+                <aside class="simulator-drawer" id="simulatorDrawer">
+                    <div class="sim-header">
+                        <div>
+                            <div style="font-size: 14px; font-weight: 700;">🧪 Simulador WhatsApp</div>
+                            <div id="simTypingStatus" style="font-size: 11px; color: #8696A0;">Pronto para testar o fluxo</div>
+                        </div>
+                        <div style="display: flex; gap: 6px;">
+                            <button class="btn btn-sm btn-outline" style="background: #2A3942; color: #E9EDEF; border-color: #3B4A54;" onclick="resetSimulator()">🔄 Reiniciar</button>
+                            <button class="btn btn-sm btn-outline" style="background: #2A3942; color: #E9EDEF; border-color: #3B4A54;" onclick="toggleSimulator()">✕</button>
+                        </div>
+                    </div>
+                    <div class="sim-messages" id="simMessages"></div>
+                    <div class="sim-input-bar">
+                        <input type="text" id="simInput" placeholder="Digite 'Oi' ou '#reset'..." onkeydown="if(event.key==='Enter') sendSimulatorMessage()">
+                        <button class="btn btn-success btn-sm" onclick="sendSimulatorMessage()">➤</button>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- ==================== PANEL 2: LIVE CHAT ==================== -->
+        <section class="content-panel" id="panel-chat">
+            <div class="chat-container">
+                <!-- Conversations List -->
+                <div class="chat-sidebar">
+                    <div class="chat-search-box">
+                        <input type="text" class="chat-search-input" id="searchChat" placeholder="Pesquisar conversa..." oninput="renderChatList()">
+                        <div class="chat-filter-tabs">
+                            <button class="filter-tab active" data-filter="all" onclick="setChatFilter('all', this)">Todos</button>
+                            <button class="filter-tab" data-filter="bot" onclick="setChatFilter('bot', this)">Bot</button>
+                            <button class="filter-tab" data-filter="human" onclick="setChatFilter('human', this)">Humano</button>
+                        </div>
+                    </div>
+                    <div class="chat-list" id="chatList"></div>
+                </div>
+
+                <!-- Conversation Thread -->
+                <div class="chat-main">
+                    <div class="chat-thread-header" id="threadHeader" style="display: none;">
+                        <div class="chat-thread-user">
+                            <div class="chat-avatar" id="activeAvatar">U</div>
+                            <div>
+                                <div style="font-size: 14px; font-weight: 800; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                                    <span id="activeName">Nome</span>
+                                    <span id="activeFlowStatus" style="font-size: 11px; padding: 2px 8px; border-radius: 12px; font-weight: 700; background: #EEF2FF; color: #4F46E5;">Iniciando</span>
+                                </div>
+                                <div style="font-size: 12px; color: var(--text-muted);" id="activePhone">+258 ...</div>
+                            </div>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+                            <button class="btn btn-outline btn-sm" onclick="resetFlowForCurrentChat()" title="Reinicia o fluxo para o Passo 1">🔄 Reiniciar Fluxo</button>
+                            <button class="btn btn-outline btn-sm" id="botToggleBtn" onclick="toggleBotForCurrentChat()">🤖 Bot: Ativo</button>
+                        </div>
+                    </div>
+
+                    <div class="chat-messages-area" id="messagesArea">
+                        <div style="text-align: center; color: var(--text-light); margin: auto; font-size: 14px;">
+                            Selecione uma conversa ao lado para visualizar o histórico e atender.
+                        </div>
+                    </div>
+
+                    <div class="chat-composer-wrap" id="composerWrap" style="display: none;">
+                        <div class="chat-input-area">
+                            <input type="file" id="chatMediaFile" style="display: none;" onchange="sendChatMedia(this.files[0])">
+                            <button class="btn btn-outline btn-sm" onclick="document.getElementById('chatMediaFile').click()" title="Enviar imagem, áudio, vídeo ou documento">📎</button>
+                            <input type="text" class="chat-input" id="messageInput" placeholder="Escreva uma mensagem..." onkeydown="if(event.key==='Enter') sendManualMessage()">
+                            <button class="btn btn-primary" onclick="sendManualMessage()">Enviar ➤</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PANEL 3: WHATSAPP CONNECTION ==================== -->
+        <section class="content-panel" id="panel-connect">
+            <div class="connect-container">
+                <div class="connect-card">
+                    <div style="background: #ECFDF5; border: 1px solid #A7F3D0; color: #065F46; padding: 10px 14px; border-radius: 10px; font-size: 12px; font-weight: 700; margin-bottom: 18px;">
+                        🛡️ Fortaleza Anti-Ban 16 Camadas Ativa • Leitura Gaussiana • Debounce • Spintax • Coffee Break • Cota Diária
+                    </div>
+
+                    <!-- Disconnected View -->
+                    <div id="qrBox">
+                        <h2 style="font-size: 20px; font-weight: 800; margin-bottom: 4px;">Conectar WhatsApp</h2>
+                        <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 16px;">
+                            Conecte pelo Código de 8 Dígitos (sem câmera) ou escaneie o QR Code abaixo
+                        </p>
+
+                        <!-- Option 1: 8-Digit Pairing Code -->
+                        <div style="background: #F8FAFC; border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 18px; text-align: left;">
+                            <div style="font-size: 13px; font-weight: 800; margin-bottom: 6px;">📱 Opção 1: Conectar com Número (Sem QR Code)</div>
+                            <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 10px;">
+                                Digite o número completo com código do país (ex: <strong>258841234567</strong>) para gerar o código de 8 dígitos:
+                            </div>
+                            <div style="display: flex; gap: 8px;">
+                                <input type="text" id="pairPhoneInput" class="form-input" placeholder="Ex: 258841234567" style="flex: 1; font-weight: 600;">
+                                <button class="btn btn-primary" id="pairCodeBtn" onclick="requestPairCode()">🔑 Gerar Código</button>
+                            </div>
+                            <div id="pairCodeResultBox" style="display: none; margin-top: 12px; background: #EEF2FF; border: 2px dashed #6C5CE7; border-radius: 10px; padding: 12px; text-align: center;">
+                                <div style="font-size: 11px; color: #4F46E5; font-weight: 700; text-transform: uppercase;">Digite este código no seu WhatsApp:</div>
+                                <div id="pairCodeText" style="font-size: 26px; font-weight: 900; letter-spacing: 5px; color: #1E1B4B; font-family: monospace; margin: 4px 0;">XXXX-XXXX</div>
+                                <div style="font-size: 11px; color: var(--text-muted);">WhatsApp &gt; Aparelhos conectados &gt; Conectar um aparelho &gt; <strong>Conectar com número de telefone</strong></div>
+                            </div>
+                        </div>
+
+                        <!-- Option 2: QR Code -->
+                        <div style="font-size: 12px; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">📷 Opção 2: Escanear QR Code</div>
+                        <div class="qr-frame">
+                            <div id="qrLoading" style="display: none; padding: 30px 16px; text-align: center;">
+                                <div style="font-size: 32px; animation: spin 1.2s linear infinite; display: inline-block;">🔄</div>
+                                <div style="margin-top: 10px; font-weight: 600; color: var(--text-muted); font-size: 12.5px;" id="qrLoadingText">A gerar código QR...</div>
+                            </div>
+                            <img id="qrImg" src="" alt="Código QR WhatsApp" style="display: none;">
+                        </div>
+
+                        <div style="margin-bottom: 12px;">
+                            <button class="btn btn-outline btn-sm" onclick="refreshNewQR()">🔄 Atualizar QR Code</button>
+                        </div>
+
+                        <div class="steps-list">
+                            <div class="step-item"><div class="step-number">1</div><div>Abra o <strong>WhatsApp</strong> no celular &gt; <strong>Aparelhos conectados</strong>.</div></div>
+                            <div class="step-item"><div class="step-number">2</div><div>Toque em <strong>Conectar um aparelho</strong> e escaneie o QR Code ou use o código de 8 dígitos.</div></div>
+                        </div>
+                    </div>
+
+                    <!-- Connected View -->
+                    <div id="connectedBox" class="connected-state">
+                        <div class="connected-icon-box">✓</div>
+                        <h2 style="font-size: 20px; font-weight: 800; margin-bottom: 6px;">WhatsApp Conectado e Protegido!</h2>
+                        <p style="color: var(--text-muted); font-size: 13.5px; margin-bottom: 20px;">
+                            O chatbot está respondendo automaticamente com simulação humana realista e Fortaleza Anti-Ban 16 Camadas ativa.
+                        </p>
+                        <div style="background: #F8FAFC; border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; margin-bottom: 20px; text-align: left;">
+                            <div style="font-size: 12px; color: var(--text-muted);">Número Conectado:</div>
+                            <div style="font-size: 16px; font-weight: 800; color: var(--primary); margin-top: 3px;" id="connectedPhoneDisplay">+258 ...</div>
+                        </div>
+                        <button class="btn btn-danger" onclick="disconnectWhatsApp()">Desconectar Aparelho</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ANTI-CLONE PIN LOCK SCREEN -->
+    <div id="lockScreenOverlay" class="lock-overlay" style="display: none;">
+        <div class="lock-card">
+            <div class="lock-icon-badge">🔒</div>
+            <h2 class="lock-title">Umbler Talk • Acesso Protegido</h2>
+            <p class="lock-subtitle">Insira o PIN de segurança para acessar o construtor de fluxos, chat ao vivo e conexão WhatsApp.</p>
+            <form onsubmit="event.preventDefault(); verifyPin();" style="width: 100%;">
+                <input type="password" id="pinInput" class="lock-input" placeholder="••••••" maxlength="10" autocomplete="off" inputmode="numeric" autofocus>
+                <div id="pinErrorMsg" class="lock-error-msg"></div>
+                <button type="submit" id="unlockBtn" class="lock-btn">🔓 Desbloquear Painel</button>
+            </form>
+            <div class="lock-badge-footer">🛡️ Proteção Anti-Clone Ativa • Baileys Engine</div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+    <script src="/app.js"></script>
+</body>
+</html>

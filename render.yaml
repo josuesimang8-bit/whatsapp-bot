@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: umbler-talk-v2
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: ACCESS_PIN
+        value: "201707"

@@ -1,0 +1,26 @@
+[
+  {
+    "id": "qr1",
+    "shortcut": "boasvindas",
+    "title": "Boas-vindas Humanas",
+    "text": "Olá! Tudo bem? Agora você está falando diretamente com um de nossos atendentes. Como posso ajudar?"
+  },
+  {
+    "id": "qr2",
+    "shortcut": "aguarde",
+    "title": "Aguarde um momento",
+    "text": "Só um instante, por favor! Já estou verificando essa informação para você."
+  },
+  {
+    "id": "qr3",
+    "shortcut": "pagamento",
+    "title": "Confirmar Pagamento",
+    "text": "Assim que efetuar o pagamento, por favor envie o comprovativo aqui mesmo para confirmarmos imediatamente."
+  },
+  {
+    "id": "qr4",
+    "shortcut": "obrigado",
+    "title": "Agradecimento e Encerramento",
+    "text": "Muito obrigado pelo contato! Qualquer dúvida, estamos sempre à disposição aqui no WhatsApp."
+  }
+]
