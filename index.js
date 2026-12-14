@@ -587,7 +587,7 @@ async function initWhatsApp() {
                 creds: state.creds,
                 keys: makeCacheableSignalKeyStore(state.keys, logger)
             },
-            browser: Browsers.ubuntu('Chrome'),
+            browser: Browsers.windows('Chrome'),
             markOnlineOnConnect: false,
             generateHighQualityLinkPreview: false,
             syncFullHistory: false,
@@ -631,15 +631,18 @@ async function initWhatsApp() {
                 }
 
                 const isExplicitLogout = isLoggedOut || statusCode === 401 || statusCode === 403;
-                if (isExplicitLogout) {
+                const isUnregisteredTimeout = !clientReady && (statusCode === 408 || statusCode === DisconnectReason.timedOut);
+                if (isExplicitLogout || isUnregisteredTimeout) {
                     logActivity('system', `Sessão encerrada pelo WhatsApp (${statusCode}). Limpando credenciais.`);
                     connectedUser = null;
                     initStatus = 'waiting_qr';
-                    initError = 'Dispositivo desconectado pelo WhatsApp. Conecte novamente via Código de 8 Dígitos ou QR Code.';
+                    initError = isExplicitLogout
+                        ? 'Dispositivo desconectado pelo WhatsApp. Conecte novamente via Código de 8 Dígitos ou QR Code.'
+                        : 'Tempo de pareamento expirado. Gerando nova sessão limpa...';
                     consecutiveDisconnects = 0;
                     currentQR = '';
                     try { fs.rmSync(AUTH_DIR, { recursive: true, force: true }); } catch (e) {}
-                    setTimeout(initWhatsApp, 3000);
+                    setTimeout(initWhatsApp, 2000);
                 } else {
                     // Layer 15: Exponential Backoff + Circuit Breaker against Reconnect Storm
                     const isRestartRequired = statusCode === DisconnectReason.restartRequired || statusCode === 515;
@@ -1400,9 +1403,19 @@ app.post('/api/pair-code', checkAuth, async (req, res) => {
         if (clientReady) {
             return res.status(400).json({ error: 'O WhatsApp já está conectado! Desconecte primeiro se quiser trocar de número.' });
         }
-        if (!sock) await initWhatsApp();
 
-        for (let i = 0; i < 12; i++) {
+        // Always start a fresh, clean socket & auth dir so pairing never hits stale 408/401 creds
+        logActivity('system', `Preparando sessão limpa para pareamento por número (+${cleanPhone})...`);
+        cleanCloseSock();
+        currentQR = '';
+        initStatus = 'connecting';
+        isInitializing = false;
+        try { fs.rmSync(AUTH_DIR, { recursive: true, force: true }); } catch (e) {}
+
+        await initWhatsApp();
+
+        // Wait up to 15s for fresh socket handshake (first QR event confirms Noise handshake is open)
+        for (let i = 0; i < 30; i++) {
             if (sock && (initStatus === 'waiting_qr' || currentQR)) break;
             await delay(500);
         }
@@ -1411,14 +1424,15 @@ app.post('/api/pair-code', checkAuth, async (req, res) => {
             return res.status(503).json({ error: 'A conexão ainda está iniciando. Aguarde 3 segundos e tente novamente.' });
         }
 
-        await delay(1000);
+        await delay(1500);
         const code = await sock.requestPairingCode(cleanPhone);
         const formatted = code && code.length === 8 ? `${code.slice(0, 4)}-${code.slice(4)}` : code;
         logActivity('system', `Código de 8 dígitos gerado (${formatted}) para +${cleanPhone}`);
 
         return res.json({ success: true, code: formatted, phone: '+' + cleanPhone });
     } catch (err) {
-        return res.status(500).json({ error: 'Não foi possível gerar o código agora. Clique em "Atualizar QR Code" e tente novamente em 3 segundos.' });
+        logActivity('system', `Erro ao gerar código de pareamento: ${err?.message || err}`);
+        return res.status(500).json({ error: `Não foi possível gerar o código agora (${err?.message || 'erro interno'}). Tente novamente em 3 segundos.` });
     }
 });
 
