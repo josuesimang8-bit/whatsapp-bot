@@ -1,0 +1,11 @@
+node_modules/
+auth_info_baileys/
+.wwebjs_auth/
+.wwebjs_cache/
+*.log
+.env
+live_chats.json
+user_states.json
+antiban_stats.json
+uploads/*
+!uploads/.gitkeep
