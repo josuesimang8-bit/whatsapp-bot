@@ -482,13 +482,56 @@ async function initWhatsApp() {
         }
 
         const { state, saveCreds } = await useMultiFileAuthState(AUTH_DIR);
-        const { version, isLatest } = await Promise.race([
-            fetchLatestWaWebVersion({}),
-            new Promise((_, rej) => setTimeout(() => rej(new Error('WA Web version timeout')), 10000))
-        ]).catch(async (err) => {
-            console.warn('Baileys: fetchLatestWaWebVersion failed, falling back:', err?.message || err);
-            return await fetchLatestBaileysVersion().catch(() => ({ version: [2, 3000, 1056616254], isLatest: false }));
-        });
+
+        // Robust live WA Web version lookup (prevents 405 when Baileys bundled version is stale)
+        const resolveLatestWaVersion = async () => {
+            try {
+                const res = await Promise.race([
+                    fetchLatestWaWebVersion({}),
+                    new Promise((_, rej) => setTimeout(() => rej(new Error('WA Web version timeout')), 8000))
+                ]);
+                if (res && res.isLatest && Array.isArray(res.version)) return res;
+            } catch (err) {
+                console.warn('Baileys: fetchLatestWaWebVersion error:', err?.message || err);
+            }
+            // Fallback 1: direct live scrape of web.whatsapp.com/sw.js client_revision
+            try {
+                const swRes = await fetch('https://web.whatsapp.com/sw.js', {
+                    headers: {
+                        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+                        'Sec-Fetch-Site': 'none'
+                    },
+                    signal: AbortSignal.timeout(8000)
+                });
+                if (swRes.ok) {
+                    const swText = await swRes.text();
+                    const m = swText.match(/client_revision[^0-9]*(\d{8,})/);
+                    if (m && m[1]) {
+                        return { version: [2, 3000, Number(m[1])], isLatest: true };
+                    }
+                }
+            } catch (err) {
+                console.warn('Baileys: sw.js version fetch failed:', err?.message || err);
+            }
+            // Fallback 2: Baileys GitHub master baileys-version.json
+            try {
+                const ghRes = await fetch('https://raw.githubusercontent.com/WhiskeySockets/Baileys/master/src/Defaults/baileys-version.json', {
+                    signal: AbortSignal.timeout(8000)
+                });
+                if (ghRes.ok) {
+                    const ghJson = await ghRes.json();
+                    if (Array.isArray(ghJson?.version)) {
+                        return { version: ghJson.version, isLatest: true };
+                    }
+                }
+            } catch (err) {
+                console.warn('Baileys: GitHub version fetch failed:', err?.message || err);
+            }
+            // Fallback 3: fetchLatestBaileysVersion or fresh hardcoded version
+            return await fetchLatestBaileysVersion().catch(() => ({ version: [2, 3000, 1060831439], isLatest: false }));
+        };
+
+        const { version, isLatest } = await resolveLatestWaVersion();
 
         console.log(`Baileys: Using WA version v${version.join('.')}, isLatest: ${isLatest}`);
 

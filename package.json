@@ -12,7 +12,7 @@
   "type": "commonjs",
   "dependencies": {
     "@audio/decode": "^4.0.0",
-    "@whiskeysockets/baileys": "^7.0.0-rc14",
+    "@whiskeysockets/baileys": "^7.3.1",
     "audio-decode": "^2.2.3",
     "cors": "^2.8.6",
     "express": "^5.2.1",
